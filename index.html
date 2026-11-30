@@ -143,7 +143,7 @@
   <header>
     <!-- TRY: make this your own title -->
     <h1>Class Showcase Wall</h1>
-    <p>Stories, songs, images and data sites made this semester.</p>
+    <p>Stories, songs, images and webpages made this semester.</p>
   </header>
 
   <main>
@@ -155,12 +155,13 @@
 
       <label for="kind">What is it?</label>
       <!-- DATABASE: do not change the value="..." parts. The database only
-           accepts these five values. You CAN change the visible words. -->
+           accepts these five values. You CAN change the visible words.
+           (The "data" value is shown to people as "Webpage".) -->
       <select id="kind">
         <option value="story">Story</option>
         <option value="song">Song / video</option>
         <option value="image">Image</option>
-        <option value="data">Data website</option>
+        <option value="data">Webpage</option>
         <option value="other">Other</option>
       </select>
 
@@ -214,6 +215,16 @@
     // All posts we know about, keyed by id.
     const posts = new Map();
 
+    // The words shown on each post's badge. The left side is what the
+    // database stores (don't change it); the right side is what people see.
+    const KIND_LABELS = {
+      story: "story",
+      song: "song / video",
+      image: "image",
+      data: "webpage",
+      other: "other",
+    };
+
     // ---------- Showing posts ----------
 
     // Only allow real web links (blocks tricks like "javascript:" links).
@@ -238,7 +249,7 @@
 
       const kind = document.createElement("span");
       kind.className = "kind";
-      kind.textContent = post.kind;
+      kind.textContent = KIND_LABELS[post.kind] || post.kind;
       card.append(kind);
 
       const title = document.createElement("h3");
@@ -285,12 +296,20 @@
       return card;
     }
 
-    // Redraw the whole wall, newest first.
+    // Redraw the whole wall, sorted A–Z by title.
+    // localeCompare with "base" sensitivity ignores upper/lower case and
+    // accents, and "numeric" puts "Project 2" before "Project 10".
+    // If two titles are the same, the newer post comes first.
     // TRY: sort by likes instead, or filter by kind.
     function drawWall() {
-      const sorted = [...posts.values()].sort(
-        (a, b) => new Date(b.created_at) - new Date(a.created_at)
-      );
+      const sorted = [...posts.values()].sort((a, b) => {
+        const byTitle = a.title.localeCompare(b.title, undefined, {
+          sensitivity: "base",
+          numeric: true,
+        });
+        if (byTitle !== 0) return byTitle;
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
       wall.replaceChildren();
       if (sorted.length === 0) {
         wall.innerHTML = '<p class="empty">No posts yet. Be the first!</p>';
