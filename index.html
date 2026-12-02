@@ -133,6 +133,22 @@
       padding: .2rem .7rem;
     }
     .empty { color: var(--muted); text-align: center; grid-column: 1 / -1; }
+
+    /* ---------- Course credit at the bottom of the page ---------- */
+    .course-credit {
+      max-width: 1100px;
+      margin: 1rem auto 0;
+      padding: 1rem 1rem 2rem;
+      text-align: center;
+      font-size: .8rem;       /* small, but still easy to read */
+      color: var(--ink);      /* dark text for clear contrast on the page color */
+    }
+    .course-credit a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body>
@@ -182,6 +198,12 @@
       <p class="empty">Loading…</p>
     </section>
   </main>
+
+  <!-- Course credit -->
+  <p class="course-credit">
+    This web page created in partial fulfillment of the Constellation course Compsci 174CN:
+    <a href="https://courses.cs.duke.edu/current/compsci174cn/" target="_blank" rel="noopener noreferrer">https://courses.cs.duke.edu/current/compsci174cn/</a>
+  </p>
 
   <!-- =====================================================================
        BEHAVIOR (JavaScript) — this is what the page DOES.
